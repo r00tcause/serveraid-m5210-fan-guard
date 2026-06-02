@@ -1,0 +1,27 @@
+# roc-fan-guard configuration.
+# Copy to /etc/roc-fan-guard.conf (mode 0600) and edit for your environment.
+# Sourced both as a systemd EnvironmentFile and by the failsafe shell script,
+# so use plain KEY=VALUE with no spaces and no surrounding quotes.
+
+# IMM2 management-controller address(es), comma-separated; first reachable is used.
+# Example: dedicated/shared LAN IP, with an optional USB-CDC fallback (169.254.95.118).
+IMM_HOSTS=192.168.0.10
+
+# IMM2 credentials.
+# !!! CHANGE THESE !!!  USERID/PASSW0RD are the factory defaults and must not be
+# left in place on a network-reachable IMM.
+IMM_USER=USERID
+IMM_PASS=PASSW0RD
+
+# PCI vendor+device id of the RAID controller, used for the IMM alternate cooling
+# table. ServeRAID M5210 = LSI/Broadcom SAS3108 "Invader" = 1000005D (vendor 1000,
+# device 005D). Find yours with: lspci -nn | grep -i raid
+ROC_TABLE_ID=1000005D
+
+# Thresholds in degrees C. BOOST at/above HIGH; relax to QUIET at/below LOW.
+# Widen the band (lower LOW) if you see the fans flapping under sustained load.
+ROC_HIGH=70
+ROC_LOW=57
+
+# Poll interval in seconds.
+ROC_POLL=25

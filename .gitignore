@@ -1,0 +1,11 @@
+# Never commit a real (secret-bearing) config
+roc-fan-guard.conf
+/etc/roc-fan-guard.conf
+
+# Logs / scratch
+*.log
+*.console
+__pycache__/
+
+# oh-my-claudecode runtime state
+.omc/

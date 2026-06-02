@@ -1,0 +1,17 @@
+[Unit]
+Description=Adaptive ROC thermal fan guard (ServeRAID M5210 via Lenovo IMM2)
+Documentation=https://github.com/r00tcause/serveraid-m5210-fan-guard
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/roc-fan-guard.conf
+ExecStart=/usr/local/bin/roc-fan-guard.py
+# Fail safe: force aggressive cooling whenever the guard is not running.
+ExecStopPost=/usr/local/bin/roc-fan-guard-failsafe.sh
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
